@@ -1,9 +1,11 @@
 class ListingActivity : Activity
 {
     private List<String> _prompts;
+    private List<String> _answers;
     public ListingActivity() :base("Listing Activity", "This activity will help you reflect on the good things in your life by having you list as many things as you can in a certain area.")
     {
         _prompts = new List<String>();
+        _answers = new List<String>();
         _prompts.Add("What are some things you are grateful for today?");
         _prompts.Add("Who are people who have helped you recently?");
         _prompts.Add("What are blessings you have noticed this week?");
@@ -37,11 +39,11 @@ class ListingActivity : Activity
         DateTime endTime = startTime.AddSeconds(GetDuration());
         do
         {
-            count++;
             Console.Write("> ");
+            _answers.Add(Console.ReadLine());
         } while (DateTime.Now < endTime);
 
-        Console.WriteLine($"You have listed {count} items!");
+        Console.WriteLine($"You have listed {_answers.Count()} items!");
         Console.WriteLine();
     }
 
