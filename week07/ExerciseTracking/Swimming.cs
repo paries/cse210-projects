@@ -26,7 +26,7 @@ class Swimming : Activity
 
     public override String GetSummary()
     {
-        return $"{GetBaseSummary("Running")} {DisplayDistance(GetDistance())}, {DisplaySpeed(GetSpeed())} {DisplayPace(GetPace())} ";
+        return $"{GetBaseSummary("Swimming")} {DisplayDistance(GetDistance())}, {DisplaySpeed(GetSpeed())} {DisplayPace(GetPace())} ";
     }
 
 }

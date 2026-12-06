@@ -29,7 +29,7 @@ class StationaryBiking : Activity
 
     public override String GetSummary()
     {
-        return $"{GetBaseSummary("Running")} {DisplayDistance(GetDistance())}, {DisplaySpeed(GetSpeed())} {DisplayPace(GetPace())} ";
+        return $"{GetBaseSummary("Stationary Biking")} {DisplayDistance(GetDistance())}, {DisplaySpeed(GetSpeed())} {DisplayPace(GetPace())} ";
     }
 
 
