@@ -1,0 +1,63 @@
+Polymorphism is the ability of a line of code to perform different actions based on the requirements of the specific object.
+
+The benefits of polymorphism are that, as an architect, you can enforce the behaviors of inherited classes. 
+These can be required functionality, as in abstract methods, where the object that inherits the base class has a method that is has to implement an abstract method, 
+but it does its own work based on the local object's specifics. 
+If one class needs to expand the functionality of a method, it can use the virtual modifier, 
+where the class can use the base class to do work and then add to it.
+
+An example of polymorphism is an application that sends SMS messages via an API. 
+Your application has the ability to use two different SMS providers. 
+Each of these providers has different methods and ways to interact with the external API.
+The base class provides a layout of required methods that the application calls to send an SMS message. 
+Each provider extends the base class but implements each method to the requirements of that provider. 
+This allows the application to not need to know which provider is being used.
+
+#--------------------------------------Base Class -----------------------------------------------------
+public abstract class Goal
+{
+    protected String _shortName;
+    protected String _description;
+    protected int _points;
+
+    public Goal()
+    {
+    }
+
+    public abstract void RecordEvent();
+
+    public virtual (String Name, String Value)[] GetQuestions()
+    {
+        return new (string Name, string Value)[]
+        {
+        ("shortName", "What is the name of your goal?"),
+        ("description", "What is a short description of it?"),
+        ("points", "what is the amount of points associated with this goal?")
+        };
+    }
+
+}
+
+#--------------------------------------Extended Class -----------------------------------------------------
+using System.Text.Json;
+class ChecklistGoal : Goal
+{
+    private int _amountCompleted;
+    private int _target;
+    private int _bonus;
+
+    public override void RecordEvent()
+    {
+        _amountCompleted++;
+    }
+
+    public override (String Name, String Value)[] GetQuestions()
+    {
+        return base.GetQuestions()
+        .Append(("target", "How many times does this goal need to be accomplished for a bonus?"))
+        .Append(("bonus", "What is the bonus for accompishing it that many times?"))
+        .ToArray();
+
+    }
+
+}
