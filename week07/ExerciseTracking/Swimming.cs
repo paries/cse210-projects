@@ -23,10 +23,8 @@ class Swimming : Activity
     {
         return _duration / GetDistance();
     }
-
-    public override String GetSummary()
+    public override String GetActivityName()
     {
-        return $"{GetBaseSummary("Swimming")} {DisplayDistance(GetDistance())}, {DisplaySpeed(GetSpeed())} {DisplayPace(GetPace())} ";
+        return "Swimming";
     }
-
 }

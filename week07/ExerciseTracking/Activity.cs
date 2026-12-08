@@ -15,7 +15,12 @@ public abstract class Activity
     public abstract double GetSpeed();
     public abstract double GetPace();
 
-    public abstract String GetSummary();
+    public abstract String GetActivityName();
+
+    public String GetSummary()
+    {
+        return $"{_date} {GetActivityName()}:({_duration} min) - {DisplayDistance(GetDistance())}, {DisplaySpeed(GetSpeed())} {DisplayPace(GetPace())}";
+    }
 
     public String GetBaseSummary(String activityType)
     {

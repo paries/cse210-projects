@@ -27,10 +27,9 @@ class StationaryBiking : Activity
         return _duration / GetDistance();
     }
 
-    public override String GetSummary()
+    public override String GetActivityName()
     {
-        return $"{GetBaseSummary("Stationary Biking")} {DisplayDistance(GetDistance())}, {DisplaySpeed(GetSpeed())} {DisplayPace(GetPace())} ";
+        return "Stationary Biking";
     }
-
 
 }

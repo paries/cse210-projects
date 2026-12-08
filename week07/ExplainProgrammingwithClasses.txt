@@ -1,0 +1,23 @@
+Abstraction is the process of taking very complicated objects or processes and providing simpler access to them. 
+It can remove the need to have detailed inner knowledge of that object or process and only expose to the end user the things they need to interact with that object.
+
+In my program week02/Journal, Main in Program.cs called promptFactory.GetNextRandomPrompt(). Main does not need to know any of the details; it just wants the next prompt. 
+GetNextRandomPrompt can be as simple or complex as needed.
+
+Encapsulation is enclosing or isolating the data and logic of an object. Encapsulation allows the object to protect its data and how that data is manipulated, 
+while determining what data or logic can be exposed.
+
+In my program week03/ScriptureMemorizer, there is a method HideRandomWords in the Scripture class that performs actions on private data. It iterates through the _words list and sets a value to hidden.
+
+Inheritance is a way to share common attributes and methods with other classes. The benefit of inheritance is removing duplication of attributes and methods that share the same functionality.
+
+In my program week05/Mindfullness, Activity.cs was my base class. BreathingActivity.cs, ListingActivity.cs, and ReflectingActivity.cs all extended Activity.cs. 
+This allowed the derived classes to call methods from the base class (Activity), such as ShowSpinner, preventing duplicate code and making changes easier.
+
+Polymorphism is the ability of a line of code to perform different actions based on the requirements of the specific object. 
+The benefits of polymorphism are that, as an architect, you can enforce behaviors in inherited classes. These can be required functionality—such as abstract methods, 
+where a class inheriting the base class has to implement the method and do its own work based on the specific object. 
+If a class needs to expand a method's functionality, it can use the virtual modifier, allowing the class to use the base class's work and add to it.
+
+In my program week06/EternalQuest/Goal.cs, my base class had a method RecordEvent defined as public abstract void RecordEvent(). 
+This ensures that any class inheriting Goal must implement this method, allowing code to assign different derived classes to a base-class variable and know those methods are available to call.

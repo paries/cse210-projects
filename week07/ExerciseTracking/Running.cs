@@ -25,8 +25,10 @@ class Running : Activity
         return _duration / _distance;
     }
 
-    public override String GetSummary()
+    public override String GetActivityName()
     {
-        return $"{GetBaseSummary("Running")} {DisplayDistance( GetDistance() )}, {DisplaySpeed(GetSpeed())} {DisplayPace(GetPace())} ";
+        return "Running";
     }
+
+
 }
